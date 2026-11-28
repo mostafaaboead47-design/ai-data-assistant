@@ -18,6 +18,7 @@
     <button onclick="ask()">إرسال</button>
     <div id="loading" style="margin-top:10px; color: #fbbf24;"></div>
     <pre id="result"></pre>
+    
     <script>
         async function ask() {
             const q = document.getElementById("q").value;
@@ -29,10 +30,16 @@
                     headers: {"Content-Type": "application/json"},
                     body: JSON.stringify({question: q})
                 });
+                
+                if (!res.ok) {
+                    const errText = await res.text();
+                    throw new Error("Server responded with: " + res.status + " - " + errText);
+                }
+
                 const data = await res.json();
                 document.getElementById("result").innerText = "SQL:\n" + data.sql + "\n\nالنتيجة:\n" + JSON.stringify(data.data, null, 2);
             } catch(e) {
-                document.getElementById("result").innerText = "حدث خطأ!";
+                document.getElementById("result").innerText = "الخطأ هو:\n" + e.message;
             }
             document.getElementById("loading").innerText = "";
         }
