@@ -1,0 +1,36 @@
+class PaperAccount:
+
+    def __init__(self, cash):
+        self.cash = float(cash)
+        self.positions = {}
+
+    def buy(self, symbol, units, price):
+
+        cost = units * price
+
+        if units <= 0 or price <= 0:
+            raise ValueError("Invalid order")
+
+        if cost > self.cash:
+            raise ValueError("Insufficient paper cash")
+
+        self.cash -= cost
+
+        self.positions[symbol] = (
+            self.positions.get(symbol, 0.0) + units
+        )
+
+        return {
+            "status": "PAPER_FILLED",
+            "symbol": symbol,
+            "units": units,
+            "price": price
+        }
+
+    def summary(self):
+
+        return {
+            "cash": round(self.cash, 2),
+            "positions": self.positions.copy()
+        }
+
