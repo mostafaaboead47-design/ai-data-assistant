@@ -1,0 +1,13 @@
+
+{
+  "symbols": [
+    "AAPL",
+    "BTC-USD",
+    "EURUSD=X",
+    "GLD"
+  ],
+  "period": "6mo",
+  "interval": "1d",
+  "starting_cash": 10000.0,
+  "risk_per_trade_pct": 1.0
+}
